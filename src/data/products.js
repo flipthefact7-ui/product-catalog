@@ -1,0 +1,71 @@
+
+const products = [
+  {
+    id: 1,
+    title: "Wireless Mouse",
+    price: 599,
+    category: "Electronics",
+    inStock: true,
+    image: "https://images.unsplash.com/photo-1527814050087-3793815479db?w=600",
+    badge: "New",
+  },
+  {
+    id: 2,
+    title: "Mechanical Keyboard",
+    price: 2499,
+    category: "Electronics",
+    inStock: true,
+    image: "https://images.unsplash.com/photo-1595225476474-87563907a212?w=600",
+  },
+  {
+    id: 3,
+    title: "USB-C Hub",
+    price: 1299,
+    category: "Electronics",
+    inStock: false,
+    image: "https://images.unsplash.com/photo-1625842268584-8f3296236761?w=600",
+  },
+  {
+    id: 4,
+    title: "JavaScript Handbook",
+    price: 850,
+    category: "Books",
+    inStock: true,
+    image: "https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=600",
+  },
+  {
+    id: 5,
+    title: "React Essentials",
+    price: 1100,
+    category: "Books",
+    inStock: true,
+    image: "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=600",
+    badge: "Sale",
+  },
+  {
+    id: 6,
+    title: "Notebook Set",
+    price: 250,
+    category: "School Supplies",
+    inStock: true,
+    image: "https://images.unsplash.com/photo-1531346878377-a5be20888e57?w=600",
+  },
+  {
+    id: 7,
+    title: "Laptop Sleeve",
+    price: 750,
+    category: "Accessories",
+    inStock: false,
+    image: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600",
+  },
+  {
+    id: 8,
+    title: "Water Bottle",
+    price: 399,
+    category: "Accessories",
+    inStock: true,
+    image: "https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=600",
+  },
+];
+
+export default products;
