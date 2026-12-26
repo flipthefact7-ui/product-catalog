@@ -1,5 +1,10 @@
 
-import { useState } from "react";
+
+
+import { useState, useEffect } from "react";
+import SearchBar from "./components/SearchBar";
+
+
 import ProductCard from "./components/ProductCard";
 import products from "./data/products";
 import "./App.css";
@@ -8,10 +13,45 @@ function App() {
   const [cartCount, setCartCount] = useState(0);
   const [lastAdded, setLastAdded] = useState("");
 
+  const [searchText, setSearchText] = useState("");
+const [debouncedSearch, setDebouncedSearch] = useState("");
+const [category, setCategory] = useState("All");
+const [sortOrder, setSortOrder] = useState("default");
+
   function handleAddToCart(productTitle) {
     setCartCount((count) => count + 1);
     setLastAdded(productTitle);
   }
+
+  useEffect(() => {
+  const timer = setTimeout(() => {
+    setDebouncedSearch(searchText);
+  }, 300);
+
+  return () => clearTimeout(timer);
+}, [searchText]);
+
+  const filteredProducts = [...products]
+  .filter((product) =>
+    product.title.toLowerCase().includes(debouncedSearch.toLowerCase())
+  )
+  .filter((product) =>
+    category === "All" || product.category === category
+  )
+  .sort((a, b) => {
+    if (sortOrder === "low-to-high") {
+      return a.price - b.price;
+    }
+
+    if (sortOrder === "high-to-low") {
+      return b.price - a.price;
+    }
+
+    return 0;
+  });
+useEffect(() => {
+  document.title = `CvSU Mini Store (${filteredProducts.length} results)`;
+}, [filteredProducts.length]);
 
   return (
     <div className="store">
@@ -74,10 +114,24 @@ function App() {
             </div>
 
             <span className="product-total">
-              {products.length} Products
+       Showing {filteredProducts.length} of {products.length} products
+      
+            
             </span>
           </div>
-
+<SearchBar
+  searchText={searchText}
+  onSearchChange={setSearchText}
+  category={category}
+  onCategoryChange={setCategory}
+  sortOrder={sortOrder}
+  onSortChange={setSortOrder}
+  onClearFilters={() => {
+    setSearchText("");
+    setCategory("All");
+    setSortOrder("default");
+  }}
+/>
           <div className="cart-message">
             <div className="cart-message-icon">🛍️</div>
 
@@ -96,8 +150,13 @@ function App() {
             </div>
           </div>
 
-          <div className="product-grid">
-            {products.map((product) => (
+         {filteredProducts.length === 0 ? (
+  <p className="empty-state">
+    No products found. Try a different keyword or category.
+  </p>
+) : (
+  <div className="product-grid">
+            {filteredProducts.map((product) => (
               <ProductCard
                 key={product.id}
                 title={product.title}
@@ -114,7 +173,8 @@ function App() {
                 )}
               </ProductCard>
             ))}
-          </div>
+        </div>
+)}
 
         </section>
 
