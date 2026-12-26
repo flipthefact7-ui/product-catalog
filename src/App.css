@@ -515,3 +515,37 @@ a {
     grid-template-columns: 1fr;
   }
 }
+.search-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 25px 0;
+  align-items: center;
+}
+
+.search-bar input,
+.search-bar select,
+.search-bar button {
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.search-bar input {
+  flex: 1;
+  min-width: 180px;
+}
+
+.search-bar button {
+  background: #222;
+  color: white;
+  cursor: pointer;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 30px;
+  color: #777;
+  width: 100%;
+}
