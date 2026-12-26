@@ -1,16 +1,18 @@
-# React + Vite
+# Laboratory Exercise 4: React useState and useEffect
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Guide Questions
 
-Currently, two official plugins are available:
+1. Why do we use two separate states, searchText and debouncedSearch?
+We use searchText to store what the user is typing and debouncedSearch to store the value used for filtering after a short delay. This prevents filtering on every keystroke.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+2. What happens without a cleanup function?
+Previous timers may still run, causing unnecessary updates and potentially outdated search results.
 
-## React Compiler
+3. What is the purpose of the dependency array?
+It controls when useEffect runs. An empty array runs the effect on mount, while omitting it makes the effect run after every render.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+4. Why should we avoid sorting the original products array?
+Sorting the original array changes the source data. We use a copy to preserve the original order.
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+5. Should the filtered product list be stored in state?
+It is better to calculate it from the existing states during rendering because it is derived data and does not need another state.
